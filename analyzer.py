@@ -18,6 +18,15 @@ def clean_sequence(seq):
     seq = seq.replace(" ", "")
     seq = seq.upper()
     return seq
+def read_fasta(filename):
+    seq = ""
+    with open(filename, "r") as file:
+        for line in file:
+            line = line.strip()
+            if len(line) == 0 or line.startswith(">"):
+                continue
+            seq = seq + line
+    return clean_sequence(seq)
 def analyze_bases(seq):
     a = seq.count("A")
     t = seq.count("T")
@@ -51,8 +60,13 @@ def translate_dna(seq):
         protein = protein + amino_acid
     print("mRNA:", mrna)
     print("Protein:", protein)
-dna = input("Enter DNA sequence: ")
-dna = clean_sequence(dna)
+choice = input("Choose (1) Enter DNA manually or (2) Read FASTA file: ").strip()
+if choice == "2":
+    filename = input("Enter FASTA file name (e.g. sample.fasta): ").strip()
+    dna = read_fasta(filename)
+else:
+    dna = input("Enter DNA sequence: ")
+    dna = clean_sequence(dna)
 if len(dna) == 0:
     print("Error: DNA sequence is empty.")
 else:
