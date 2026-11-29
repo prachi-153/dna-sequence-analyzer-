@@ -1,10 +1,9 @@
-def analyze_bases(seq):
+def clean_sequence(seq):
     seq = seq.strip()
     seq = seq.replace(" ", "")
     seq = seq.upper()
-    if len(seq) == 0:
-        print("Error: DNA sequence is empty.")
-        return
+    return seq
+def analyze_bases(seq):
     a = seq.count("A")
     t = seq.count("T")
     g = seq.count("G")
@@ -13,5 +12,23 @@ def analyze_bases(seq):
     print("\nLength:", len(seq), "bp")
     print("A:", a, "| T:", t, "| G:", g, "| C:", c)
     print("GC Content:", round(gc, 2), "%")
+def reverse_complement(seq):
+    comp = ""
+    for base in seq:
+        if base == "A":
+            comp = comp + "T"
+        elif base == "T":
+            comp = comp + "A"
+        elif base == "G":
+            comp = comp + "C"
+        elif base == "C":
+            comp = comp + "G"
+    rev_comp = comp[::-1]
+    print("Reverse Complement:", rev_comp)
 dna = input("Enter DNA sequence: ")
-analyze_bases(dna)
+dna = clean_sequence(dna)
+if len(dna) == 0:
+    print("Error: DNA sequence is empty.")
+else:
+    analyze_bases(dna)
+    reverse_complement(dna)
